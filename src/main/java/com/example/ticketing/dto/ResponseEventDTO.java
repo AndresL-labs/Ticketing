@@ -1,8 +1,15 @@
 package com.example.ticketing.dto;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 import java.time.LocalDateTime;
 
-public class EventDTO {
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class ResponseEventDTO {
     private Long id;
     private String eventName;
     private LocalDateTime eventDate;

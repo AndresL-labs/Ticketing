@@ -1,31 +1,46 @@
 package com.example.ticketing.service.impl;
 
-import com.example.ticketing.dto.EventDTO;
+import com.example.ticketing.dto.RequestEventDTO;
+import com.example.ticketing.dto.ResponseEventDTO;
 import com.example.ticketing.mapper.EventMapper;
 import com.example.ticketing.model.Event;
+import com.example.ticketing.repository.IEventRepository;
 import com.example.ticketing.service.IEventService;
+import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
+@Profile("dev")
 public class EventServiceImpl implements IEventService {
-    private final List<Event> events = new ArrayList<>();
-    private final AtomicLong idGen = new AtomicLong(1);
 
+    private final IEventRepository eventRepository;
 
-    @Override
-    public List<EventDTO> findAll() {
-        return EventMapper.INSTANCE.toDTOList(events);
+    public EventServiceImpl(IEventRepository eventRepository) {
+        this.eventRepository = eventRepository;
     }
 
     @Override
-    public EventDTO save(EventDTO dto) {
+    public List<ResponseEventDTO> findAll() {
+        return eventRepository.findAll();
+    }
+
+    @Override
+    public ResponseEventDTO save(RequestEventDTO dto) {
         Event event = EventMapper.INSTANCE.toEntity(dto);
-        event.setId(idGen.getAndIncrement());
-        events.add(event);
-        return EventMapper.INSTANCE.toDTO(event);
+        return eventRepository.save(event);
+    }
+
+    @Override
+    public ResponseEventDTO update(Long id, RequestEventDTO event) {
+        Event eventToUpdate = EventMapper.INSTANCE.toEntity(event);
+        return eventRepository.update(id, eventToUpdate);
+    }
+
+    @Override
+    public ResponseEventDTO delete(Long id) {
+        return eventRepository.delete(id);
     }
 }

@@ -1,6 +1,7 @@
 package com.example.ticketing.controller;
 
-import com.example.ticketing.dto.EventDTO;
+import com.example.ticketing.dto.RequestEventDTO;
+import com.example.ticketing.dto.ResponseEventDTO;
 import com.example.ticketing.service.IEventService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,14 +18,26 @@ public class EventController {
         this.eventService = eventService;
     }
 
+    @GetMapping
+    public ResponseEntity<List<ResponseEventDTO>> getAllEvents() {
+        return ResponseEntity.ok(eventService.findAll());
+    }
+
     @PostMapping
-    public ResponseEntity<EventDTO> createEvent(@RequestBody EventDTO eventDTO) {
-        EventDTO createdEvent = eventService.save(eventDTO);
+    public ResponseEntity<ResponseEventDTO> createEvent(@RequestBody RequestEventDTO eventDTO) {
+        ResponseEventDTO createdEvent = eventService.save(eventDTO);
         return ResponseEntity.ok(createdEvent);
     }
 
-    @GetMapping
-    public ResponseEntity<List<EventDTO>> getAllEvents() {
-        return ResponseEntity.ok(eventService.findAll());
+    @PutMapping("/{id}")
+    public ResponseEntity<ResponseEventDTO> updateEvent(@RequestBody RequestEventDTO eventDTO, @PathVariable Long id) {
+        ResponseEventDTO updatedEvent = eventService.update(id, eventDTO);
+        return ResponseEntity.ok(updatedEvent);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ResponseEventDTO> deleteEvent(@PathVariable Long id) {
+        ResponseEventDTO deletedEvent = eventService.delete(id);
+        return ResponseEntity.ok(deletedEvent);
     }
 }

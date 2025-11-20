@@ -1,6 +1,7 @@
 package com.example.ticketing.mapper;
 
-import com.example.ticketing.dto.EventDTO;
+import com.example.ticketing.dto.RequestEventDTO;
+import com.example.ticketing.dto.ResponseEventDTO;
 import com.example.ticketing.model.Event;
 import org.mapstruct.Mapper;
 import org.mapstruct.factory.Mappers;
@@ -12,7 +13,7 @@ public interface EventMapper {
 
     EventMapper INSTANCE = Mappers.getMapper(EventMapper.class);
 
-    Event toEntity(EventDTO eventDTO);
-    EventDTO toDTO(Event event);
-    List<EventDTO> toDTOList(List<Event> events);
+    Event toEntity(RequestEventDTO eventDTO);
+    ResponseEventDTO toDTO(Event event);
+    List<ResponseEventDTO> toDTOList(List<Event> events);
 }
